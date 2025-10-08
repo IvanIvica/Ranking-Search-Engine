@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.log
+
+# Virtual environment
+.venv/
+env/
+venv/
+
+# VSCode
+.vscode/
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
+
+# Data files (you can re-download or regenerate)
+data/20news-bydate-train/
+data/20news-bydate-test/
+data/20news-bydate.tar.gz
+data/added_docs/
+
+# Docker artifacts
+*.pid
+*.log
