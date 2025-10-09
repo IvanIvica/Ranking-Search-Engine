@@ -208,12 +208,14 @@ docker build -t search-engine .
 docker run -p 8000:8000 -v ${PWD}/data:/app/data search-engine
 ```
 3. Access the API at `http://127.0.0.1:8000`.
+
 4. Added documents will be stored inside the container under `/app/data/added_docs`. To persist them, mount a volume to `data/added_docs`.
-**Example for background mode:**
+
+Example for background mode:
 ```bash
 docker run -d -p 8000:8000 -v ${PWD}/data:/app/data --name search-engine search-engine
 ```
-**Stopping the container**
+Stopping the container:
 ```bash
 docker stop search-engine
 docker rm search-engine
