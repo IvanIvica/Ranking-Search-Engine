@@ -1,6 +1,6 @@
 # Ranking Search Engine Prototype
 
-**A lightweight FastAPI-based TF-IDF search engine with phrase search, persistent inverted index, and live document updates.**
+**A TF–IDF document search engine implemented in Python, supporting multi-word queries, optional stemming and stopword removal, and FastAPI deployment for interactive searching.**
 
 ---
 
