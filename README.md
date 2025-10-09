@@ -88,7 +88,7 @@ python search_engine.py --load-index saved_index.json --query '"space shuttle la
 ```bash
 python search_engine.py --load-index saved_index.json --api
 ```
-API runs at: http://127.0.0.1:8000
+API runs at: http://127.0.0.1:8000  
 Health check:
 ```bash
 GET /health
