@@ -34,6 +34,7 @@ Repository: [https://github.com/IvanIvica/Ranking-Search-Engine](https://github.
 
 In this project, an index, more precisely an inverted index, is a data structure that enables fast text search across a collection of documents.
 Instead of storing documents as a list of words, the inverted index flips the relationship and maps each word to the list of documents that contain it.
+
 **Example**
 
 | Document ID | Text                        |
