@@ -123,12 +123,15 @@ curl -X POST "http://127.0.0.1:8000/add" -H "Content-Type: application/json" \
 `POST /search`
 
 **Payload (JSON):**  
+```JSON
 {  
     "q": "space shuttle launch",  
     "top_k": 5  
 }  
+```
 
 **Response (JSON):**  
+```JSON
 {  
     "results": [  
         {  
@@ -158,6 +161,7 @@ curl -X POST "http://127.0.0.1:8000/add" -H "Content-Type: application/json" \
         }  
     ]  
 }  
+```
 
 ---
 
@@ -167,21 +171,22 @@ curl -X POST "http://127.0.0.1:8000/add" -H "Content-Type: application/json" \
 `POST /add`
 
 **Payload (JSON):**  
+```JSON
 {  
 "text": "This is a test document",  
 "save_index": true  
 }  
-
+```
 
 **Response (JSON):**  
-
+```JSON
 {  
     "status": "ok",  
     "doc_id": 11314,  
     "total_docs": 11316  
 }  
 
-
+```
 
 ---
 
@@ -219,7 +224,7 @@ MIT License - free to use, modify and distribute.
 
 ---
 # Author
-Ivan Ivica
+Ivan Ivica  
 [GitHub](https://github.com/IvanIvica)
 
 
