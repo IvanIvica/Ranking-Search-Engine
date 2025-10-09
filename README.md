@@ -1,4 +1,4 @@
-# Ranking Search Engine Prototype
+# Ranking Search Engine
 
 **A TF–IDF document search engine implemented in Python, supporting multi-word queries, optional stemming and stopword removal, and FastAPI deployment for interactive searching.**
 
