@@ -13,7 +13,8 @@
   - [Building the Index](#building-the-index)  
   - [Querying via CLI](#querying-via-cli)  
   - [Running the API](#running-the-api)  
-  - [Adding Documents via API](#adding-documents-via-api)  
+  - [Adding Documents via API](#adding-documents-via-api)
+  - [Example API Requests & Responses](#example-api-requests--responses)
 - [Data](#data)  
 - [Docker Usage](#docker-usage)  
 - [License](#license)  
@@ -114,8 +115,77 @@ GET /health
 curl -X POST "http://127.0.0.1:8000/add" -H "Content-Type: application/json" \
 -d '{"text": "This is a test document", "save_index": true}'
 ```
+---
+
+### Example API Requests & Responses
+
+**Search query**
+`POST /search`
+
+**Payload (JSON):**  
+{  
+    "q": "space shuttle launch",  
+    "top_k": 5  
+}  
+
+**Response (JSON):**  
+{  
+    "results": [  
+        {  
+            "doc_id": 8375,  
+            "score": 0.00042086460947189294,  
+            "path": "data/20news-bydate-train/sci.space/60859"  
+        },  
+        {  
+            "doc_id": 8370,  
+            "score": 0.00039928019461368233,  
+            "path": "data/20news-bydate-train/sci.space/60854"  
+        },  
+        {  
+            "doc_id": 8666,  
+            "score": 0.0003135451505016722,  
+            "path": "data/20news-bydate-train/sci.space/61151"  
+        },  
+        {  
+            "doc_id": 8729,  
+            "score": 0.0003039283551094575,  
+            "path": "data/20news-bydate-train/sci.space/61214"  
+        },  
+        {  
+            "doc_id": 8714,  
+            "score": 0.0002904374580774924,  
+            "path": "data/20news-bydate-train/sci.space/61199"  
+        }  
+    ]  
+}  
 
 ---
+
+**Adding a Documnet**
+
+**Endpoint:**
+`POST /add`
+
+**Payload (JSON):**  
+{  
+"text": "This is a test document",  
+"save_index": true  
+}  
+
+
+**Response (JSON):**  
+
+{  
+    "status": "ok",  
+    "doc_id": 11314,  
+    "total_docs": 11316  
+}  
+
+
+
+---
+
+
 
 ## Data
 - `data/20news-bydate-train` – training corpus
