@@ -16,6 +16,7 @@
   - [Running the API](#running-the-api)  
   - [Adding Documents via API](#adding-documents-via-api)
   - [Example API Requests & Responses](#example-api-requests--responses)
+  - [Using NLTK Options](#using-nltk-options)
 - [Data](#data)  
 - [Docker Usage](#docker-usage)  
 - [License](#license)  
@@ -100,6 +101,7 @@ cd Ranking-Search-Engine
 python -m venv .venv
 # Windows
 .venv\Scripts\activate
+
 # Linux/macOS
 source .venv/bin/activate
 ```
@@ -164,6 +166,8 @@ curl -X POST "http://127.0.0.1:8000/add" -H "Content-Type: application/json" \
 ### Example API Requests & Responses
 
 **Search query**
+
+**Endpoint:**
 `POST /search`
 
 **Payload (JSON):**  
@@ -234,9 +238,44 @@ curl -X POST "http://127.0.0.1:8000/add" -H "Content-Type: application/json" \
 
 ---
 
+### Using NLTK Options
 
+The search engine supports stemming and stopword removal using the NLTK library, which makes queries more flexible and the index more compact.  
+When enabled it does:
+- **Stopword removal** removes common words like “the”, “is”, “and”
+- **Stemming** reduces words to their root form:  
+  - “running” → “run”  
+  - “launches” → “launch”  
+  - “studies” → “study”
+
+This helps match related words and reduces redundancy in the index.  
+To build an index with NLTK features enabled:
+```bash
+python search_engine.py --build-dir data/20news-bydate-train --save-index saved_index_nltk.json --stem --stopword-removal
+```
+This:
+- Enables NLTK processing
+- Uses the Porter Stemmer
+- Removes English stopwords
+- Saves the new index to `saved_index_nltk.json`
+
+You can then query your new index normally:
+```bash
+python search_engine.py --load-index saved_index_nltk.json --query "launching missions"
+```
+Even though the query uses “launching”, it will match documents containing “launch”.  
+
+If NLTK haven’t been used before, you must download the stopwords corpus once:
+```bash
+import nltk
+nltk.download('stopwords')
+```
+
+---
 
 ## Data
+
+20-newsgroups dataset: http://qwone.com/~jason/20Newsgroups/  
 - `data/20news-bydate-train` – training corpus
 - `data/20news-bydate-test` – test corpus
 - Additional documents added via API are saved in data/added_docs by default.
