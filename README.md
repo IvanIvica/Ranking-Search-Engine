@@ -24,8 +24,6 @@
 
 This project implements a simple text search engine in Python. It uses **TF·IDF ranking** to rank documents for queries, supports **phrase search**, and provides a **FastAPI REST API** for dynamic indexing and querying.  
 
-It is ideal for small corpora or as a prototype for educational purposes.
-
 ---
 
 ## Features
