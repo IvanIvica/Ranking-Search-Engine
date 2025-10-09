@@ -304,11 +304,11 @@ docker stop search-engine
 docker rm search-engine
 ```
 ---
-# License
+## License
 MIT License - free to use, modify and distribute.
 
 ---
-# Author
+## Author
 Ivan Ivica  
 [GitHub](https://github.com/IvanIvica)
 
