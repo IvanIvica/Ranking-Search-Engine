@@ -6,7 +6,8 @@
 
 ## Table of Contents
 
-- [Overview](#overview)  
+- [Overview](#overview)
+- [What Is an Index?](#what-is-an-index)
 - [Features](#features)   
 - [Setup](#setup)  
 - [Usage](#usage)  
@@ -29,6 +30,49 @@ Repository: [https://github.com/IvanIvica/Ranking-Search-Engine](https://github.
 
 ---
 
+## What is an Index?
+
+In this project, an index, more precisely an inverted index, is a data structure that enables fast text search across a collection of documents.
+Instead of storing documents as a list of words, the inverted index flips the relationship and maps each word to the list of documents that contain it.
+**Example**
+
+| Document ID | Text                        |
+| ----------- | --------------------------- |
+| 0           | "space shuttle launch"      |
+| 1           | "shuttle mission complete"  |
+| 2           | "space exploration mission" |
+
+The inverted index for these three documents would look like:
+```css
+{
+  "space": {0: {...}, 2: {...}},
+  "shuttle": {0: {...}, 1: {...}},
+  "launch": {0: {...}},
+  "mission": {1: {...}, 2: {...}},
+  "complete": {1: {...}},
+  "exploration": {2: {...}}
+}
+```
+Each term points to one or more documents (called a posting list), and may include:
+- Term frequency (TF): how many times the word appears in that document
+- Positions: exact word positions for supporting phrase queries (e.g., "space shuttle")
+
+This structure allows the search engine to:
+- Instantly find which documents contain a term
+- Rank results efficiently using TF–IDF
+- Support multi-word and phrase queries
+
+In the code, this index is represented by:
+```Python
+self.index: Dict[str, Dict[int, int]] = defaultdict(dict)
+```
+where
+- `str` → the word (term)
+- `int` → the document ID
+- the inner dictionary stores metadata like counts and positions
+
+---
+
 ## Features
 
 - Build inverted index from a directory of text documents  
@@ -40,7 +84,6 @@ Repository: [https://github.com/IvanIvica/Ranking-Search-Engine](https://github.
 - Dockerized for easy deployment  
 
 ---
-
 
 ## Setup
 
