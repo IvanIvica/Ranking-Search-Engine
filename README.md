@@ -150,6 +150,6 @@ MIT License - free to use, modify and distribute.
 ---
 # Author
 Ivan Ivica
-[GitHub](https://github.com/IvanIvica) | [Email](ivan.ivica95@gmail.com)
+[GitHub](https://github.com/IvanIvica)
 
 
