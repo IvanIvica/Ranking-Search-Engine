@@ -17,12 +17,14 @@
 - [Data](#data)  
 - [Docker Usage](#docker-usage)  
 - [License](#license)  
-
+- [Author](#author)
+  
 ---
 
 ## Overview
 
 This project implements a simple text search engine in Python. It uses **TF·IDF ranking** to rank documents for queries, supports **phrase search**, and provides a **FastAPI REST API** for dynamic indexing and querying.  
+Repository: [https://github.com/IvanIvica/Ranking-Search-Engine](https://github.com/IvanIvica/Ranking-Search-Engine)
 
 ---
 
@@ -145,5 +147,9 @@ docker rm search-engine
 # License
 MIT License - free to use, modify and distribute.
 
+---
+# Author
+Ivan Ivica
+[GitHub](https://github.com/IvanIvica) | [Email](ivan.ivica95@gmail.com)
 
 
