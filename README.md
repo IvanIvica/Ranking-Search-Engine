@@ -173,8 +173,8 @@ curl -X POST "http://127.0.0.1:8000/add" -H "Content-Type: application/json" \
 **Payload (JSON):**  
 ```JSON
 {  
-"text": "This is a test document",  
-"save_index": true  
+    "text": "This is a test document",  
+    "save_index": true  
 }  
 ```
 
