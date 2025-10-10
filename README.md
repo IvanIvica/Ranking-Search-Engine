@@ -122,7 +122,7 @@ nltk.download('stopwords')
 python search_engine.py --build-dir data/20news-bydate-train --save-index saved_index.json
 ```
 ### Querying via CLI
-Regular query, searching for multiple words at once and calculating a score additively.
+Regular query, searching for multiple words at once and calculating the score additively.
 ```bash
 python search_engine.py --load-index saved_index.json --query "space shuttle launch"
 ```
